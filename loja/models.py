@@ -13,3 +13,4 @@ class Produto(models.Model):
     quantidade = models.PositiveIntegerField()
     preco_investido = models.DecimalField(max_digits=8, decimal_places=2)
     preco_venda = models.DecimalField(max_digits=8, decimal_places=2)
+    imagem = models.CharField(max_length=200, blank=True, default="")

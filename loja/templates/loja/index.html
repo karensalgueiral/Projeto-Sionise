@@ -1,7 +1,7 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manas Maker!</title>
@@ -14,14 +14,14 @@
     <p>Criatividade, sustentabilidade e inovação.</p>
     </header>
 
-
-
 <nav>
     <a href="#inicio">Início</a>
     <a href="#sobre">Sobre</a>
     <a href="#produtos">Produtos</a>
     <a href="#contato">Contato</a>
 </nav>
+
+<main><
 
 <section id="inicio">
     <h2>Bem-vindo ao Manas Maker!</h2>
@@ -39,32 +39,23 @@
     <h2>Nossos Produtos</h2>
 
         <div class="produtos-container">
+            {% for produto in produtos %}
+    <div class="produto">
 
-            <div class="produto">
-                <h3>Bottons</h3>
-                <p>Bottons personalizados e criativos.</p>
-            </div>
+        {% if produto.imagem %}
+            <img src="{% static produto.imagem %}"
+            alt="{{ produto.nome }}">
+            {% endif %}
 
-            <div class="produto">
-                <h3>Marca-páginas</h3>
-                <p>Marca-páginas para deixar suas leituras mais especiais.</p>
-            </div>
-
-            <div class="produto">
-                <h3>Bottons de espelho</h3>
-                <p>Uma opção criativa e funcional para o dia a dia.</p>
-            </div>
-
-            <div class="produto">
-                <h3>Bottons de xuxinha</h3>
-                <p>Acessórios personalizados para complementar seu estilo.</p>
-            </div>
-
-             <div class="produto">
-                <h3>Ecojóias</h3>
-                <p>Acessórios sustentáveis e elegantes para complementar sua beleza..</p>
-            </div>
-
+        <h3>{{ produto.nome }}</h3>
+        <p>{{ produto.descricao }}</p>
+        <p>R$ {{ produto.preco_venda }}</p>
+    
+        <a href="{% url 'produto' produto.id %}"
+        class="botao">Ver detalhes</a>
+{% empty %}
+    <p>Nenhum produto cadastrado ainda.</p>
+{% endfor %}
         </div>
 </section>
 
@@ -73,6 +64,7 @@
     <p>Gostou dos nossos produtos? Entre em contato com o Manas Maker!</p>
     <p>Estamos disponíveis para pedidos e encomendas.</p>
     </section>
+    </main>
 
     <footer>
         <p>© 2026 Manas Maker. Todos os direitos reservados.</p>
