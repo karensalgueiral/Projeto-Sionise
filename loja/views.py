@@ -21,3 +21,8 @@ def login_view(request):
             return redirect('inicio')
 
     return render(request, 'loja/login.html')
+
+def listar_produtos(request):
+    produtos = Produtos.objects.all()
+    return render(request,
+'produtos.html', {'produtos': produtos})
