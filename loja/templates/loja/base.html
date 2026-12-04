@@ -4,9 +4,11 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Manas Maker{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'loja/css/style.css' %}">
 </head>
 <body>
 
@@ -16,7 +18,7 @@
         </div>
 
         <nav>
-            <a href="/">Início</a>
+            <a href="{% url 'loja:inicio' %}"s">Início</a>
             <a href="/sobre/">Sobre</a>
             <a href="/produtos/">Produtos</a>
             <a href="/login/">Login</a>

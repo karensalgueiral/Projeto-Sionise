@@ -20,14 +20,80 @@ def login_view(request):
 
         if usuario is not None:
             auth_login(request, usuario)
-            return redirect('inicio')
+            return redirect('/')
 
     return render(request, 'loja/login.html')
 
 def listar_produtos(request):
     produtos = Produto.objects.all()
-    return render(request, 'loja/produto.html', {'produtos': produtos})
+    return render(request, 'loja/index.html', {'produtos': produtos})
 
 def produto(request, produto_id):
     produto = get_object_or_404(Produto, id= produto_id)
     return render(request, 'loja/produto.html', {'produto': produto})
+
+def adicionar(request, produto_id):
+    carrinho = request.session.get("carrinho", {})
+    chave = str(produto_id)
+    carrinho[chave] = carrinho.get(chave, 0) + 1
+    request.session["carrinho"] = carrinho
+
+    return redirect("loja:carrinho")  
+
+def remover(request, produto_id):
+    carrinho = request.session.get("carrinho", {})
+    carrinho.pop(str(produto_id), None)
+    request.session["carrinho"] = carrinho
+def atualizar_quantidade(request, produto_id):
+    carrinho = request.session.get("carrinho", {})
+    id_produto = str(produto_id)
+
+    if id_produto in carrinho:
+        if request.POST.get("acao") == "aumentar":
+            carrinho[id_produto] += 1
+
+        elif request.POST.get("acao") == "diminuir":
+            carrinho[id_produto] -= 1
+
+            if carrinho[id_produto] <= 0:
+                carrinho.pop(id_produto)
+
+    request.session["carrinho"] = carrinho
+    return redirect("loja:carrinho")
+
+    return redirect("loja:carrinho")
+
+def carrinho(request):
+    dados = request.session.get("carrinho", {})
+    itens = []
+    total = 0
+
+    for produto_id, quantidade in dados.items():
+        produto = get_object_or_404(Produto, id=produto_id)
+        subtotal = produto.preco_venda * quantidade
+        total += subtotal
+
+        itens.append({
+            "produto": produto,
+            "quantidade": quantidade,
+            "subtotal": subtotal
+        })
+
+    return render(request, "loja/carrinho.html", {
+        "itens": itens,
+        "total": total
+    })
+
+def finalizar(request):
+    if request.method == "POST":
+        nome = request.POST.get("nome")
+        whatsapp = request.POST.get("whatsapp")
+
+        request.session["carrinho"] = {}
+
+        return render(request, "loja/obrigado.html", {
+            "nome": nome,
+            "whatsapp": whatsapp
+        })
+
+    return redirect("loja:carrinho")

@@ -19,6 +19,8 @@
     <a href="#sobre">Sobre</a>
     <a href="#produtos">Produtos</a>
     <a href="#contato">Contato</a>
+    <a href="{% url 'loja:carrinho' %}">Carrinho</a>"
+    <a href="{% url 'loja:login'%}">Login</a>"
 </nav>
 
 <main><
@@ -51,7 +53,7 @@
         <p>{{ produto.descricao }}</p>
         <p>R$ {{ produto.preco_venda }}</p>
     
-        <a href="{% url 'produto' produto.id %}"
+        <a href="{% url 'loja:produto' produto.id %}"
         class="botao">Ver detalhes</a>
 {% empty %}
     <p>Nenhum produto cadastrado ainda.</p>

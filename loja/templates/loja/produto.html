@@ -4,23 +4,22 @@
 {% block title %}Produtos | Manas Maker{% endblock %}
 {% block content %}
 
-<main>
     <section class="produtos">
-        <div class= produto></div>
+        <div class= produto>
             {% if produto.imagem %}
-                <img src="{% static produto.imagem %'}"
-            alt="{{ produto.nome }}">
+                <img src="{% static produto.imagem %}" alt="{{ produto.nome }}">
             {% endif %}
 
                 <h1>{{ produto.nome }}</h1>
                 <p>{{ produto.descricao}}</p>
                 <p>R$ {{ produto.preco_venda }}</p>
 
-                <button>Adicionar ao carrinho</button>
+                <form method="post" action="{% url 'loja:adicionar' produto.id %}">
+    {% csrf_token %}
+    <button type="submit" class="botao">Adicionar ao carrinho🛒</button>
+</form>
                 
         </div>
     </section>
-</main>
-
 {% endblock %}
 

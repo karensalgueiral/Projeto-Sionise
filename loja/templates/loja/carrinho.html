@@ -1,0 +1,66 @@
+{% extends 'loja/base.html' %}
+{% load static %}
+
+{% block title %}Carrinho | Manas Maker{% endblock %} 
+{% block content %}
+
+<h2>Meu carrinho🛒</h2>
+{% if itens %}
+<table class="tabela-carrinho">
+    <thead>
+        <tr>
+            <th>Produto</th>
+            <th>Preço</th>
+            <th>Qtd.</th>
+            <th>Subtotal</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in itens %}
+<tr>
+    <td>{{ item.produto.nome }}</td>
+    <td>R$ {{ item.produto.preco_venda }}</td>
+    <td>
+    <form method="post" action="{% url 'loja:atualizar_quantidade' item.produto.id %}">
+        {% csrf_token %}
+        <button type="submit" name="acao" value="diminuir">−</button>
+
+        {{ item.quantidade }}
+
+        <button type="submit" name="acao" value="aumentar">+</button>
+    </form>
+</td>
+    <td>R$ {{ item.subtotal }}</td>
+    <td>
+        <form method="post" action="{% url 'loja:remover' item.produto.id %}">
+            {% csrf_token %}
+            <button type="submit">Remover</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+    </tbody>
+</table>
+<p><strong>Total: R$ {{ total }}💵</strong></p>
+
+<h3>Finalizar compra✔️</h3>
+
+<p>Informe seus dados. Vamos seguir com a venda pelo WhatsApp.</p>
+<form method="post" action="{% url 'loja:finalizar' %}">
+    {% csrf_token %}
+
+    <label for="nome">Seu nome:</label>
+    <input type="text" id="nome" name="nome" required>
+
+    <label for="whatsapp">Seu WhatsApp (com DDD):</label>
+    <input type="tel" id="whatsapp" name="whatsapp" placeholder="(81) 99999-9999" required>
+
+    <button type="submit" class="botao">Finalizar compra</button>
+</form>
+{% else %}
+<p>Seu carrinho está vazio.</p>
+
+<a class="botao" href="{% url 'loja:inicio' %}">Ver produtos</a>
+{% endif %}
+{% endblock %}

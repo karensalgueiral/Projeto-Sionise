@@ -1,10 +1,16 @@
 from django.urls import path
 from . import views
 
+app_name = 'loja'
+
 urlpatterns = [
     path('', views.inicio, name='inicio'),
     path('login/', views.login_view, name='login'),
-    path('produtos/', views.listar_produtos,
-    name='produtos'),
-    path('produto/<int:produto_id>/', views.produto, name='produto')
+    path('produtos/', views.listar_produtos, name='produtos'),
+    path('produto/<int:produto_id>/', views.produto, name='produto'),
+    path('carrinho/', views.carrinho, name='carrinho'),
+    path('adicionar/<int:produto_id>/', views.adicionar, name='adicionar'),
+    path('remover/<int:produto_id>/', views.remover, name='remover'),
+    path('finalizar/', views.finalizar, name='finalizar'),
+    path('atualizar-quantidade/<int:produto_id>/', views.atualizar_quantidade, name='atualizar_quantidade'),
 ]
