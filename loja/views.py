@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login as auth_login
 from .models import Produto
 from django.shortcuts import get_object_or_404
+from django.contrib.auth.forms import UserCreationForm
 
 def inicio(request):
     produtos = Produto.objects.all()
@@ -23,6 +24,23 @@ def login_view(request):
             return redirect('/')
 
     return render(request, 'loja/login.html')
+
+
+
+
+def cadastro(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            usuario = form.save()
+            auth_login(request, usuario)
+            return redirect('loja:inicio')
+    else:
+        form = UserCreationForm()
+
+    return render(request, 'loja/cadastro.html', {'form': form})
+
 
 def listar_produtos(request):
     produtos = Produto.objects.all()

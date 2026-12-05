@@ -1,0 +1,35 @@
+{% extends 'loja/base.html' %}
+
+{% block title %}Cadastro | Manas Maker{% endblock %}
+
+{% block content %}
+
+<main>
+    <h1>Criar conta</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+    <p>
+        {{ field.label_tag }}
+        {{ field }}
+        {% for error in field.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </p>
+{% endfor %}
+
+{% for error in form.non_field_errors %}
+    <p style="color: red;">{{ error }}</p>
+{% endfor %}
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <p>Já possui uma conta?
+        <a href="{% url 'loja:login' %}">Faça login</a>
+    </p>
+</main>
+
+{% endblock %}
