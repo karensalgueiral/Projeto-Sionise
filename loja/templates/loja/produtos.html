@@ -1,0 +1,34 @@
+
+{% extends 'loja/base.html' %}
+{% load static %}
+
+{% block title %}Produtos | Manas Maker{% endblock %}
+
+{% block content %}
+<section class="secao-produtos">
+    <h1>Nossas criações</h1>
+    <p>Conheça os produtos desenvolvidos pelo Manas Maker.</p>
+
+    <div class="produtos-container">
+        {% for produto in produtos %}
+        <div class="produto">
+
+            {% if produto.imagem %}
+                <img src="{% static produto.imagem %}" alt="{{ produto.nome }}">
+            {% endif %}
+
+            <h2>{{ produto.nome }}</h2>
+            <p>{{ produto.descricao }}</p>
+            <p class="preco">R$ {{ produto.preco_venda }}</p>
+
+            <a href="{% url 'loja:produto' produto.id %}" class="botao">
+                Ver detalhes
+            </a>
+
+        </div>
+        {% empty %}
+        <p>Nenhum produto cadastrado ainda.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

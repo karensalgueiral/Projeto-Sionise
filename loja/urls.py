@@ -5,6 +5,7 @@ app_name = 'loja'
 
 urlpatterns = [
     path('', views.inicio, name='inicio'),
+    path('sobre/', views.sobre, name='sobre'),
     path('login/', views.login_view, name='login'),
     path('produtos/', views.listar_produtos, name='produtos'),
     path('produto/<int:produto_id>/', views.produto, name='produto'),

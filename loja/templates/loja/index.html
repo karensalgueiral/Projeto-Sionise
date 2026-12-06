@@ -1,76 +1,84 @@
+
+{% extends 'loja/base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manas Maker!</title>
-    <link rel="stylesheet" href="{% static 'loja/css/style.css' %}">
-</head>
-<body>
 
-    <header>
-    <h1>Manas Maker</h1>
-    <p>Criatividade, sustentabilidade e inovação.</p>
-    </header>
+{% block title %}Início | Manas Maker{% endblock %}
 
-<nav>
-    <a href="#inicio">Início</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#produtos">Produtos</a>
-    <a href="#contato">Contato</a>
-    <a href="{% url 'loja:carrinho' %}">Carrinho</a>"
-    <a href="{% url 'loja:login'%}">Login</a>"
-</nav>
+{% block content %}
 
-<main><
+<section id="inicio" class="hero">
+    <div class="hero-conteudo">
+        <p class="destaque">CRIATIVIDADE COM PROPÓSITO</p>
 
-<section id="inicio">
-    <h2>Bem-vindo ao Manas Maker!</h2>
-    <p>Conheça nosso projeto e descubra nossas criações.</p>
+        <h1>Bem-vindo ao Manas Maker!</h1>
+
+        <p>
+            Transformamos criatividade em produtos,
+            unindo sustentabilidade, inovação e empreendedorismo.
+        </p>
+
+        <a href="#produtos" class="botao">
+            Conheça nossos produtos
+        </a>
+    </div>
 </section>
 
-<section id="sobre">
+<section id="sobre" class="secao-sobre">
     <h2>Sobre o Manas Maker</h2>
-    <p> 
-        O Manas Maker é um projeto que nasceu com o propósito de incentivar a sustentabilidade, unindo criatividade, inovação e empreendedorismo. Atualmente, também trabalhamos com a produção de itens personalizados, como bottons, marca-páginas, bottons de espelho e bottons de xuxinha.
+
+    <p>
+        O Manas Maker é um projeto que nasceu com o propósito
+        de incentivar a sustentabilidade, unindo criatividade,
+        inovação e empreendedorismo.
+    </p>
+
+    <p>
+        Atualmente, também trabalhamos com a produção de itens
+        personalizados, como bottons, marca-páginas, bottons
+        de espelho e bottons de xuxinha.
     </p>
 </section>
 
-<section id="produtos">
-    <h2>Nossos Produtos</h2>
+<section id="produtos" class="secao-produtos">
+    <h2>Nossas criações</h2>
 
-        <div class="produtos-container">
-            {% for produto in produtos %}
-    <div class="produto">
+    <p>Conheça os produtos desenvolvidos pelo Manas Maker.</p>
 
-        {% if produto.imagem %}
-            <img src="{% static produto.imagem %}"
-            alt="{{ produto.nome }}">
+    <div class="produtos-container">
+        {% for produto in produtos %}
+        <div class="produto">
+
+            {% if produto.imagem %}
+                <img src="{% static produto.imagem %}"
+                     alt="{{ produto.nome }}">
             {% endif %}
 
-        <h3>{{ produto.nome }}</h3>
-        <p>{{ produto.descricao }}</p>
-        <p>R$ {{ produto.preco_venda }}</p>
-    
-        <a href="{% url 'loja:produto' produto.id %}"
-        class="botao">Ver detalhes</a>
-{% empty %}
-    <p>Nenhum produto cadastrado ainda.</p>
-{% endfor %}
+            <h3>{{ produto.nome }}</h3>
+            <p>{{ produto.descricao }}</p>
+
+            <p class="preco">
+                R$ {{ produto.preco_venda }}
+            </p>
+
+            <a href="{% url 'loja:produto' produto.id %}" class="botao">
+                Ver detalhes
+            </a>
         </div>
+
+        {% empty %}
+        <p>Nenhum produto cadastrado ainda.</p>
+        {% endfor %}
+    </div>
 </section>
 
-<section id="contato">
+<section id="contato" class="secao-contato">
     <h2>Entre em contato</h2>
-    <p>Gostou dos nossos produtos? Entre em contato com o Manas Maker!</p>
-    <p>Estamos disponíveis para pedidos e encomendas.</p>
-    </section>
-    </main>
 
-    <footer>
-        <p>© 2026 Manas Maker. Todos os direitos reservados.</p>
-        <p>Criatividade, inovação e sustentabilidade.</p>
-    </footer>
-</body>
-</html>
+    <p>
+        Gostou das nossas criações?
+        Estamos disponíveis para pedidos e encomendas!
+    </p>
+</section>
+
+{% endblock %}
+

@@ -1,40 +1,52 @@
 <!-- metodologia nova para que todas as páginas tenham as mesmas características. Aprendendo a usar templates herdados do Django! -->
 <!-- Oi, Sioniseeee 🐱 -->
 
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}Manas Maker{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'loja/css/style.css' %}">
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">
-            <h1>Manas Maker</h1>
-        </div>
+    <header class="site-header">
+        <div class="header-container">
+            <a href="{% url 'loja:inicio' %}" class="logo" style="text-decoration: none; color: #3B2A45;">
+                <h1>MANAS MAKER</h1>
+            </a>
 
-        <nav>
-            <a href="{% url 'loja:inicio' %}"s">Início</a>
-            <a href="/sobre/">Sobre</a>
-            <a href="/produtos/">Produtos</a>
-            <a href="/login/">Login</a>
-            <a href="/carrinho/">Carrinho</a>
-        </nav>
+            <p class="slogan">
+                Criatividade, sustentabilidade e inovação.
+            </p>
+
+            <nav class="menu-principal">
+    <a href="{% url 'loja:inicio' %}">Início</a>
+    <a href="{% url 'loja:sobre' %}">Sobre</a>
+    <a href="{% url 'loja:produtos' %}">Produtos</a>
+    <a href="{% url 'loja:login' %}">Login</a>
+    <a href="{% url 'loja:carrinho' %}">Carrinho</a>
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main class="conteudo-principal">
         {% block content %}
         {% endblock %}
     </main>
 
-    <footer>
-        <p>Manas Maker © 2026</p>
-        <p>Inovação, criatividade e tecnologia.</p>
+    <footer class="site-footer">
+        <h2>Manas Maker</h2>
+        <p>Criatividade, inovação e sustentabilidade.</p>
+        <p>© 2026 Manas Maker. Todos os direitos reservados.</p>
     </footer>
 
 </body>
 </html>
+

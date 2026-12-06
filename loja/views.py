@@ -8,6 +8,9 @@ def inicio(request):
     produtos = Produto.objects.all()
     return render(request, 'loja/index.html', {'produtos': produtos})
 
+def sobre(request):
+    return render(request, 'loja/sobre.html')
+
 def login_view(request):
     if request.method == 'POST':
         username = request.POST.get('username')
@@ -44,7 +47,7 @@ def cadastro(request):
 
 def listar_produtos(request):
     produtos = Produto.objects.all()
-    return render(request, 'loja/index.html', {'produtos': produtos})
+    return render(request, 'loja/produtos.html', {'produtos': produtos})
 
 def produto(request, produto_id):
     produto = get_object_or_404(Produto, id= produto_id)
@@ -62,6 +65,7 @@ def remover(request, produto_id):
     carrinho = request.session.get("carrinho", {})
     carrinho.pop(str(produto_id), None)
     request.session["carrinho"] = carrinho
+
 def atualizar_quantidade(request, produto_id):
     carrinho = request.session.get("carrinho", {})
     id_produto = str(produto_id)

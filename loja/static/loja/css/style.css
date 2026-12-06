@@ -108,3 +108,203 @@ nav a:hover {
         max-width: 300px;
     }
 }
+.logo,
+.logo:link,
+.logo:visited,
+.logo:hover,
+.logo:active {
+    text-decoration: none !important;
+    color: #3B2A45;
+}
+
+.site-header .header-container > a.logo {
+    display: inline-block;
+    text-decoration: none !important;
+    border: none !important;
+    color: #3B2A45 !important;
+}
+
+.site-header .header-container > a.logo h1 {
+    text-decoration: none !important;
+    border: none !important;
+    color: #3B2A45 !important;
+}
+
+
+/* BANNER PRINCIPAL */
+.hero .destaque {
+    color: #654477;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    color: #3B2A45;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #3B2A45;
+    margin-bottom: 20px;
+}
+
+.hero .botao {
+    display: inline-block;
+    background: #3B2A45;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.hero .botao:hover {
+    background: #76558A;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .hero {
+        min-height: 420px;
+        padding: 30px 18px;
+        background-position: 60% center;
+    }
+
+    .hero-conteudo {
+        max-width: 100%;
+    }
+
+        .hero h1 {
+                font-size: 28px;
+                    }
+                    }
+
+                    /* CABEÇALHO E BANNER MANAS MAKER */
+
+
+                    .site-header {
+                        position: relative;
+                            top: 0;
+                                left: 0;
+                                    width: 100%;
+                                        background-color: rgba(218, 185, 235, 0.90);
+                                            padding: 30px 20px;
+                                                text-align: center;
+                                                    z-index: 2;
+                                                        background-image: url('/static/loja/img/banner.png');
+                                                            background-size: cover;
+                                                                background-position: center;
+                                                                    background-repeat: no-repeat;
+                                                                        background-color: rgba(218, 185, 235, 0.60);
+                                                                            background-blend-mode: overlay;
+                                                                            }
+
+                                                                            .header-container {
+                                                                                max-width: 1100px;
+                                                                                    margin: auto;
+                                                                                    }
+
+                                                                                    section.hero {
+                                                                                        min-height: 450px;
+                                                                                            padding: 20px 8% 60px;
+                                                                                                display: flex;
+                                                                                                    align-items: center;
+                                                                                                        justify-content: flex-start;
+                                                                                                            text-align: left;
+                                                                                                                background-size: cover;
+                                                                                                                    background-position: center;
+                                                                                                                        background-repeat: no-repeat;
+                                                                                                                        }
+
+                                                                                                                        .hero .hero-conteudo {
+                                                                                                                            max-width: 520px;
+                                                                                                                                width: 100%;
+                                                                                                                                    margin: 0;
+                                                                                                                                        padding: 25px;
+                                                                                                                                            background: rgba(250, 247, 252, 0.85);
+                                                                                                                                                border-radius: 16px;
+                                                                                                                                                    text-align: left;
+                                                                                                                                                    }
+
+                                                                                                                                                    @media (max-width: 600px) {
+                                                                                                                                                        .site-header {
+                                                                                                                                                                padding: 20px 12px;
+                                                                                                                                                                    }
+
+                                                                                                                                                                        section.hero {
+                                                                                                                                                                                min-height: 450px;
+                                                                                                                                                                                        padding: 20px 18px 40px;
+                                                                                                                                                                                            }
+
+                                                                                                                                                                                                .hero .hero-conteudo {
+                                                                                                                                                                                                        padding: 20px;
+                                                                                                                                                                                                            }
+                                                                                                                                                                                                            }
+                                                                                                                                                                                                            /* TIPOGRAFIA - MANAS MAKER */
+
+                                                                                                                                                                                                            body {
+                                                                                                                                                                                                                font-family: 'Nunito', sans-serif;
+                                                                                                                                                                                                                    color: #3B2A45;
+                                                                                                                                                                                                                        line-height: 1.6;
+                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                        h1, h2, h3,
+                                                                                                                                                                                                                        .logo,
+                                                                                                                                                                                                                        .slogan,
+                                                                                                                                                                                                                        .menu-principal a {
+                                                                                                                                                                                                                            font-family: 'Poppins', sans-serif;
+                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                            /* Hierarquia dos títulos */
+
+                                                                                                                                                                                                                            h1 {
+                                                                                                                                                                                                                                font-weight: 700;
+                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                h2 {
+                                                                                                                                                                                                                                    font-weight: 600;
+                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                    h3 {
+                                                                                                                                                                                                                                        font-weight: 600;
+                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                        /* Sombras suaves */
+
+                                                                                                                                                                                                                                        h1, h2, h3,
+                                                                                                                                                                                                                                        .logo,
+                                                                                                                                                                                                                                        .slogan,
+                                                                                                                                                                                                                                        .menu-principal a {
+                                                                                                                                                                                                                                            text-shadow: 1px 2px 3px rgba(59, 42, 69, 0.20);
+                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                            /* Textos de apoio */
+
+                                                                                                                                                                                                                                            p {
+                                                                                                                                                                                                                                                font-weight: 400;
+                                                                                                                                                                                                                                                    line-height: 1.7;
+                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                    /* MENU PRINCIPAL */
+                                                                                                                                                                                                                                                    .site-header .menu-principal {
+                                                                                                                                                                                                                                                        display: flex;
+                                                                                                                                                                                                                                                            justify-content: center;
+                                                                                                                                                                                                                                                                align-items: center;
+                                                                                                                                                                                                                                                                    flex-wrap: wrap;
+                                                                                                                                                                                                                                                                        gap: 12px;
+                                                                                                                                                                                                                                                                            background-color: rgba(59, 42, 69, 0.88);
+                                                                                                                                                                                                                                                                                padding: 14px;
+                                                                                                                                                                                                                                                                                    border-radius: 10px;
+                                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                                    .site-header .menu-principal a {
+                                                                                                                                                                                                                                                                                        display: inline-block;
+                                                                                                                                                                                                                                                                                            color: #FFFFFF;
+                                                                                                                                                                                                                                                                                                text-decoration: none;
+                                                                                                                                                                                                                                                                                                    font-weight: 700;
+                                                                                                                                                                                                                                                                                                        margin: 4px 8px;
+                                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                                        .site-header .menu-principal a:hover {
+                                                                                                                                                                                                                                                                                                            color: #BFE9E5
