@@ -14,8 +14,11 @@
         <div class="produto">
 
             {% if produto.imagem %}
-                <img src="{% static produto.imagem %}" alt="{{ produto.nome }}">
-            {% endif %}
+                <img
+                src="{% static produto.imagem %}"
+                alt="{{ produto.nome }}"
+                style="width:220px; height:220px; max-width:100%; object-fit:contain; display:block; margin:0 auto 15px;">
+                {% endif %}
 
             <h2>{{ produto.nome }}</h2>
             <p>{{ produto.descricao }}</p>

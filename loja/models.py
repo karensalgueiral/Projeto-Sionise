@@ -11,6 +11,6 @@ class Produto(models.Model):
     marca = models.CharField(max_length=50)
     tamanho = models.CharField(max_length=30)
     quantidade = models.PositiveIntegerField()
-    preco_investido = models.DecimalField(max_digits=8, decimal_places=2)
     preco_venda = models.DecimalField(max_digits=8, decimal_places=2)
     imagem = models.CharField(max_length=200, blank=True, default="")
+    imagem_opcoes = models.CharField(max_length=200, blank=True, default="")

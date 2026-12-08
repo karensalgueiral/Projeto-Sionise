@@ -1,66 +1,110 @@
 {% extends 'loja/base.html' %}
 {% load static %}
 
-{% block title %}Carrinho | Manas Maker{% endblock %} 
+{% block title %}Carrinho | Manas Maker{% endblock %}
+
 {% block content %}
 
-<h2>Meu carrinho🛒</h2>
+<h2>Meu carrinho 🛒</h2>
+
 {% if itens %}
+
 <table class="tabela-carrinho">
     <thead>
         <tr>
             <th>Produto</th>
             <th>Preço</th>
-            <th>Qtd.</th>
+            <th>Quantidade</th>
             <th>Subtotal</th>
             <th>Ação</th>
         </tr>
     </thead>
+
     <tbody>
         {% for item in itens %}
-<tr>
-    <td>{{ item.produto.nome }}</td>
-    <td>R$ {{ item.produto.preco_venda }}</td>
-    <td>
-    <form method="post" action="{% url 'loja:atualizar_quantidade' item.produto.id %}">
-        {% csrf_token %}
-        <button type="submit" name="acao" value="diminuir">−</button>
+        <tr>
+            <td>{{ item.produto.nome }}</td>
 
-        {{ item.quantidade }}
+            <td>
+                R$ {{ item.produto.preco_venda|floatformat:2 }}
+            </td>
 
-        <button type="submit" name="acao" value="aumentar">+</button>
-    </form>
-</td>
-    <td>R$ {{ item.subtotal }}</td>
-    <td>
-        <form method="post" action="{% url 'loja:remover' item.produto.id %}">
-            {% csrf_token %}
-            <button type="submit">Remover</button>
-        </form>
-    </td>
-</tr>
-{% endfor %}
+            <td>
+                <form method="post"
+                      action="{% url 'loja:atualizar_quantidade' item.produto.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            name="acao"
+                            value="diminuir">−</button>
+
+                    <span>{{ item.quantidade }}</span>
+
+                    <button type="submit"
+                            name="acao"
+                            value="aumentar">+</button>
+
+                </form>
+            </td>
+
+            <td>
+                R$ {{ item.subtotal|floatformat:2 }}
+            </td>
+
+            <td>
+                <form method="post"
+                      action="{% url 'loja:remover' item.produto.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit">Remover</button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
     </tbody>
 </table>
-<p><strong>Total: R$ {{ total }}💵</strong></p>
 
-<h3>Finalizar compra✔️</h3>
+<div class="total-carrinho">
 
-<p>Informe seus dados. Vamos seguir com a venda pelo WhatsApp.</p>
-<form method="post" action="{% url 'loja:finalizar' %}">
-    {% csrf_token %}
+    <p>
+        <strong>Total: R$ {{ total|floatformat:2 }}</strong>
+    </p>
 
-    <label for="nome">Seu nome:</label>
-    <input type="text" id="nome" name="nome" required>
+    <h3>Dados do cliente</h3>
 
-    <label for="whatsapp">Seu WhatsApp (com DDD):</label>
-    <input type="tel" id="whatsapp" name="whatsapp" placeholder="(81) 99999-9999" required>
+    <form method="post" action="{% url 'loja:finalizar' %}">
 
-    <button type="submit" class="botao">Finalizar compra</button>
-</form>
-{% else %}
-<p>Seu carrinho está vazio.</p>
+        {% csrf_token %}
 
-<a class="botao" href="{% url 'loja:inicio' %}">Ver produtos</a>
+        <label for="nome">Nome completo</label>
+        <input type="text"
+               id="nome"
+               name="nome"
+               placeholder="Digite seu nome"
+               required>
+
+        <label for="whatsapp">WhatsApp</label>
+        <input type="tel"
+               id="whatsapp"
+               name="whatsapp"
+               placeholder="(00) 00000-0000"
+               required>
+
+        <button type="submit" class="btn-finalizar">
+            Confirmar pedido
+        </button>
+
+    </form>
+
+    <a href="{% url 'loja:produtos' %}">
+        Continuar comprando
+    </a>
+
+</div>
+
 {% endif %}
+
 {% endblock %}

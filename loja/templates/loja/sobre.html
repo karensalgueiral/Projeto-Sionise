@@ -1,29 +1,37 @@
-{% extends 'loja/base.html' %} <!-- indica que a página vai herdar a estrutura da base.html-->
+
 
 <!--marca o espaço onde será definido o título específico da página-->
-{% block title %}Sobre | Manas Maker{% endblock %} <!--encerra um bloco que foi aberto com % block %-->
+{% extends 'loja/base.html' %}
 
-{% block content %} <!--marca o espaço onde ficará o conteúdo principal da página-->
+{% block title %}Sobre | Manas Maker{% endblock %}
 
-<main>
+{% block content %}
+
+<div class="sobre-container">
 
     <section class="sobre">
         <h1>Sobre o Manas Maker</h1>
+        <p>Criatividade, sustentabilidade e inovação.</p>
     </section>
 
     <div class="nossa-historia">
-        <h2>Nossa história💜</h2>
+        <h2>Nossa história 💜</h2>
+
         <p>O Manas Maker é um projeto sustentável formado exclusivamente por mulheres, dedicado ao reaproveitamento de materiais que seriam descartados, transformando-os em novos produtos.</p>
     </div>
 
     <div class="nossa-producao">
-        <h2>Nossa produção♻️</h2>
+        <h2>Nossa produção ♻️</h2>
+
         <p>Por meio da criatividade e da consciência ambiental, produzimos ecojoias e, desde 2026, também bottons, acessórios, marcadores de página e chaveiros, utilizando materiais como MDF e acrílico.</p>
     </div>
 
     <div class="nosso-compromisso">
-        <h2>Nosso compromisso🤝</h2>
+        <h2>Nosso compromisso 🤝</h2>
+
         <p>Nossa missão é dar novos significados aos materiais, incentivar o reaproveitamento e contribuir para um futuro mais sustentável.</p>
     </div>
-</main>
+
+</div>
+
 {% endblock %}

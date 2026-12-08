@@ -62,26 +62,31 @@ def adicionar(request, produto_id):
     return redirect("loja:carrinho")  
 
 def remover(request, produto_id):
-    carrinho = request.session.get("carrinho", {})
-    carrinho.pop(str(produto_id), None)
-    request.session["carrinho"] = carrinho
+    if request.method == "POST":
+        carrinho = request.session.get("carrinho", {})
+        carrinho.pop(str(produto_id), None)
+        request.session["carrinho"] = carrinho
+
+    return redirect("loja:carrinho")
 
 def atualizar_quantidade(request, produto_id):
-    carrinho = request.session.get("carrinho", {})
-    id_produto = str(produto_id)
+    if request.method == "POST":
+        carrinho = request.session.get("carrinho", {})
+        id_produto = str(produto_id)
 
-    if id_produto in carrinho:
-        if request.POST.get("acao") == "aumentar":
-            carrinho[id_produto] += 1
+        if id_produto in carrinho:
+            acao = request.POST.get("acao")
 
-        elif request.POST.get("acao") == "diminuir":
-            carrinho[id_produto] -= 1
+            if acao == "aumentar":
+                carrinho[id_produto] += 1
 
-            if carrinho[id_produto] <= 0:
-                carrinho.pop(id_produto)
+            elif acao == "diminuir":
+                carrinho[id_produto] -= 1
 
-    request.session["carrinho"] = carrinho
-    return redirect("loja:carrinho")
+                if carrinho[id_produto] <= 0:
+                    carrinho.pop(id_produto)
+
+        request.session["carrinho"] = carrinho
 
     return redirect("loja:carrinho")
 
@@ -108,8 +113,16 @@ def carrinho(request):
 
 def finalizar(request):
     if request.method == "POST":
-        nome = request.POST.get("nome")
-        whatsapp = request.POST.get("whatsapp")
+        nome = request.POST.get("nome", "").strip()
+        whatsapp = request.POST.get("whatsapp", "").strip()
+
+        if not nome or not whatsapp:
+            return redirect("loja:carrinho")
+
+        carrinho = request.session.get("carrinho", {})
+
+        if not carrinho:
+            return redirect("loja:carrinho")
 
         request.session["carrinho"] = {}
 

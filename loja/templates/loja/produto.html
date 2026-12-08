@@ -1,25 +1,49 @@
+
 {% extends 'loja/base.html' %}
 {% load static %}
 
-{% block title %}Produtos | Manas Maker{% endblock %}
+{% block title %}{{ produto.nome }} | Manas Maker{% endblock %}
+
 {% block content %}
 
-    <section class="produtos">
-        <div class= "produto">
-            {% if produto.imagem %}
-                <img src="{% static produto.imagem %}" alt="{{ produto.nome }}">
+<section class="produtos">
+    <div class="produto">
+
+        {% if produto.imagem %}
+        <div class="galeria-produto" style="position:relative; width:280px; max-width:100%; margin:0 auto 15px;">
+
+            <img
+                class="imagem-galeria"
+                src="{% static produto.imagem %}"
+                data-principal="{% static produto.imagem %}"
+                data-opcoes="{% static produto.imagem_opcoes %}"
+                data-atual="principal"
+                alt="{{ produto.nome }}"
+                style="width:100%; height:220px; object-fit:contain; display:block;"
+            >
+
+            {% if produto.imagem_opcoes %}
+            <button type="button" class="seta-galeria anterior" aria-label="Foto anterior">❮</button>
+            <button type="button" class="seta-galeria proxima" aria-label="Próxima foto">❯</button>
             {% endif %}
 
-                <h1>{{ produto.nome }}</h1>
-                <p>{{ produto.descricao}}</p>
-                <p>R$ {{ produto.preco_venda }}</p>
-
-                <form method="post" action="{% url 'loja:adicionar' produto.id %}">
-    {% csrf_token %}
-    <button type="submit" class="botao">Adicionar ao carrinho🛒</button>
-</form>
-                
         </div>
-    </section>
+        {% endif %}
+
+        <h1>{{ produto.nome }}</h1>
+        <p>{{ produto.descricao }}</p>
+        <p>R$ {{ produto.preco_venda }}</p>
+
+        <form method="post" action="{% url 'loja:adicionar' produto.id %}">
+            {% csrf_token %}
+            <button type="submit" class="botao">
+                Adicionar ao carrinho 🛒
+            </button>
+        </form>
+
+    </div>
+</section>
+
 {% endblock %}
+
 

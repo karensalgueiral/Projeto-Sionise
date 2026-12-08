@@ -1,16 +1,23 @@
 {% extends 'loja/base.html' %}
 
-{% block title %}Pedido recebido | Manas Maker{% endblock %}
+{% block title %}Obrigada | Manas Maker{% endblock %}
 
 {% block content %}
 
-<h2>Obrigado, {{ nome }}!</h2>
+<div class="pedido-confirmado">
 
-<p>
-    Recebemos o seu pedido e vamos seguir com a venda pelo WhatsApp
-    que você informou: <strong>{{ whatsapp }}</strong>💚.
-</p>
+    <h2>Obrigada pela sua compra! 💜</h2>
 
-<a class="botao" href="{% url 'loja:inicio' %}">Voltar para a loja</a>
+    <p>Olá, {{ nome }}!</p>
+
+    <p>Seu pedido foi recebido.</p>
+
+    <p>WhatsApp informado: {{ whatsapp }}</p>
+
+    <a href="{% url 'loja:produtos' %}">
+        Continuar comprando
+    </a>
+
+</div>
 
 {% endblock %}
