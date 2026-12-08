@@ -1,27 +1,67 @@
 {% extends 'loja/base.html' %}
 
 {% block title %}Login | Manas Maker{% endblock %}
+
 {% block content %}
 
 <main>
     <section class="login">
 
-        <h1>Entrar</h1>
-        <form method="POST">
-            {% csrf_token %}
-            
-            <label for="username">Usuário:</label>
-            <input type="text" id="username" name="username" required>
+        {% if user.is_authenticated %}
 
-            <label for="password">Senha:</label>
-            <input type="password" id="password" name="password" required>
+            <h1>Minha conta</h1>
 
-            <button type="submit">Entrar</button>
-            <p>
-                Ainda não possui uma conta?
-                <a href="{% url 'loja:cadastro' %}">Criar conta</a>
-            </p>
+            <p>Olá, {{ user.username }}!</p>
+            <p>Você está conectado à sua conta.</p>
+
+            <form method="POST" action="{% url 'loja:logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="btn-sair-conta">
+                    Sair da conta
+                </button>
             </form>
+
+        {% else %}
+
+            <h1>Entrar</h1>
+
+            {% if request.session.compra_pendente %}
+                <div class="aviso-login">
+                    Para finalizar sua compra, você precisa
+                    entrar na sua conta Manas Maker.
+                </div>
+            {% endif %}
+
+            {% if erro %}
+            <p style="color: red; text-align: center;">
+                {{ erro }}
+            </p>
+            {% endif %}
+
+            <form method="POST" action="{% url 'loja:login' %}">
+                {% csrf_token %}
+
+                <label for="username">Usuário:</label>
+                <input type="text" id="username"
+                       name="username" required>
+
+                <label for="password">Senha:</label>
+                <input type="password" id="password"
+                       name="password" required>
+
+                <button type="submit">Entrar</button>
+
+                <p>
+                    Ainda não possui uma conta?
+                    <a href="{% url 'loja:cadastro' %}">
+                        Criar conta
+                    </a>
+                </p>
+
+            </form>
+
+        {% endif %}
 
     </section>
 </main>
