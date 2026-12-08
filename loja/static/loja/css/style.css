@@ -1359,69 +1359,43 @@ section.hero {
     float: none;
 }
 /* Botão de sair da conta */
+/* BOTÃO SAIR DA CONTA */
 
-.login form button.btn-sair-conta {
-    display: block;
-    background-color: #593878;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 14px 25px;
-    width: 100%;
-    font-size: 16px;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    margin: 20px auto;
-    box-sizing: border-box;
-    transition: background-color 0.3s;
-}
+/* BOTÃO SAIR DO MENU */
 
-.login form button.btn-sair-conta {
-    -webkit-appearance: none;
-    appearance: none;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    color: #FFFFFF;
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: 700;
-    padding: 0;
-    margin: 0;
-    cursor: pointer;
-}
-
-.login form button.btn-sair-conta:hover {
-    background-color: transparent;
-    color: #BFE9E5;
-}
-
-.login form button.btn-sair-conta:focus-visible {
-    outline: 2px solid #BFE9E5;
-    outline-offset: 4px;
-}
-
-.login form {
+.form-logout {
     display: inline-flex;
     align-items: center;
     margin: 0;
     padding: 0;
 }
-.login form button.btn-sair-conta {
-    -webkit-appearance: none !important;
-    appearance: none !important;
+
+.form-logout .botao-sair {
+    -webkit-appearance: none;
+    appearance: none;
     background: transparent !important;
-    background-color: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    color: #ffffff !important;
-    font-family: inherit !important;
-    font-size: inherit !important;
-    font-weight: 700 !important;
-    padding: 0 !important;
-    margin: 0 !important;
+    color: white !important;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
 }
+
+.form-logout .botao-sair:hover {
+    color: #BFE9E5 !important;
+}
+
+.form-logout .botao-sair:focus-visible {
+    outline: 2px solid #BFE9E5;
+    outline-offset: 4px;
+}
+
+
 
 /* FIM DO CSS - MANAS MAKER */
