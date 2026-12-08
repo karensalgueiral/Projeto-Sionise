@@ -1377,7 +1377,38 @@ section.hero {
     transition: background-color 0.3s;
 }
 
-.login form button.btn-sair-conta:hover {
-    background-color: #452961;
+.login form button.btn-sair-conta {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
 }
+
+.login form button.btn-sair-conta:hover {
+    background-color: transparent;
+    color: #BFE9E5;
+}
+
+.login form button.btn-sair-conta:focus-visible {
+    outline: 2px solid #BFE9E5;
+    outline-offset: 4px;
+}
+
+.login form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+
 /* FIM DO CSS - MANAS MAKER */
