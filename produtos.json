@@ -1,0 +1,122 @@
+[
+{
+  "model": "loja.produto",
+  "pk": 1,
+  "fields": {
+    "nome": "Bottons surpresa - snoopy🐾",
+    "descricao": "Uma dose de fofura e nostalgia!🤍\r\n\r\nLeve o universo do Snoopy para suas mochilas, bolsas e looks com nossos bottons colecionáveis. Um saquinho surpresa cheio de personalidade, carinho e diversão!",
+    "cor": "Estampas diferentes",
+    "marca": "Manas maker",
+    "tamanho": "44 mm",
+    "quantidade": 5,
+    "preco_venda": "25.00",
+    "imagem": "loja/img/bottons_snoopy.png",
+    "imagem_opcoes": "loja/img/opcoes1.png"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 2,
+  "fields": {
+    "nome": "Bottons surpresa - gatinhos!🐱",
+    "descricao": "Pequenos detalhes, grandes doses de fofura! 🐈\r\n\r\nNosso saquinho surpresa de bottons de gatinhos é perfeito para quem ama esses companheiros de quatro patas. Colecione, personalize e espalhe fofura por onde passar!",
+    "cor": "Estampas diferentes",
+    "marca": "Manas maker",
+    "tamanho": "44 mm",
+    "quantidade": 3,
+    "preco_venda": "25.00",
+    "imagem": "loja/img/bottons_gatos.png",
+    "imagem_opcoes": "loja/img/opcoes2.png"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 3,
+  "fields": {
+    "nome": "Bottons surpresa- Bob esponja!🫧",
+    "descricao": "Você está pronto? 🍍🫧\r\n\r\nDiretamente da Fenda do Biquíni, nossos bottons trazem toda a diversão e nostalgia do universo do Bob Esponja! Cada saquinho surpresa contém 3 bottons colecionáveis para deixar seus acessórios ainda mais divertidos.",
+    "cor": "Estampas diferentes",
+    "marca": "Manas maker",
+    "tamanho": "44 mm",
+    "quantidade": 3,
+    "preco_venda": "25.00",
+    "imagem": "loja/img/bottons_bob.png",
+    "imagem_opcoes": "loja/img/opcoes3.png"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 4,
+  "fields": {
+    "nome": "Bottons surpresa - Taylor Swift 🌟",
+    "descricao": "In my bottons era! 🪩💜\r\n\r\nCelebre suas eras favoritas com nossos bottons inspirados no universo de Taylor Swift. Cada saquinho surpresa contém 4 bottons colecionáveis, perfeitos para carregar um pedacinho da sua história como Swiftie.\r\n\r\nQual é a sua era favorita?",
+    "cor": "Estampas diferentes",
+    "marca": "Manas maker",
+    "tamanho": "44 mm",
+    "quantidade": 4,
+    "preco_venda": "25.00",
+    "imagem": "loja/img/bottons_taylor.png",
+    "imagem_opcoes": "loja/img/opcoes4.png"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 5,
+  "fields": {
+    "nome": "Bottons surpresa - Marvel🦸",
+    "descricao": "Um universo de heróis em pequenos detalhes!\r\n\r\nLeve a energia do universo Marvel para suas mochilas, bolsas e looks com nossa edição especial e colecionável. Qual seu próximo herói?❤️",
+    "cor": "Estampas diferentes",
+    "marca": "Manas maker",
+    "tamanho": "44 mm",
+    "quantidade": 5,
+    "preco_venda": "25.00",
+    "imagem": "loja/img/bottons_marvel.png",
+    "imagem_opcoes": "loja/img/opcoes5.png"
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 6,
+  "fields": {
+    "nome": "Bottons de elástico de cabelo!",
+    "descricao": "Um acessório fofo que resolve duas de uma vez: prende o cabelo e deixa o look com aquele detalhe delicado. O elástico é revestido, não machuca e nem marca o fio, e o bottom dá o charme!😻",
+    "cor": "Estampas diferentes",
+    "marca": "Manas maker",
+    "tamanho": "37 mm",
+    "quantidade": 1,
+    "preco_venda": "5.00",
+    "imagem": "loja/img/bottons_elastico.jpg",
+    "imagem_opcoes": ""
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 8,
+  "fields": {
+    "nome": "Bottons de espelho!",
+    "descricao": "Praticidade e charme no mesmo acessório: um espelhinho compacto que cabe na bolsa, com acabamento delicado.",
+    "cor": "Estampas diferentes",
+    "marca": "Manas maker",
+    "tamanho": "58mm",
+    "quantidade": 1,
+    "preco_venda": "9.00",
+    "imagem": "loja/img/bottons_espelho.jpg",
+    "imagem_opcoes": ""
+  }
+},
+{
+  "model": "loja.produto",
+  "pk": 9,
+  "fields": {
+    "nome": "Marca Páginas personalizados!",
+    "descricao": "Para quem ama ler e gosta de deixar o livro bonito até na pausa. Feito em material firme, personalizável, ele não amassa e nem desliza nas páginas.",
+    "cor": "Personalizável",
+    "marca": "Manas maker",
+    "tamanho": "Variável.",
+    "quantidade": 1,
+    "preco_venda": "7.00",
+    "imagem": "loja/img/marcadores.png",
+    "imagem_opcoes": ""
+  }
+}
+]
