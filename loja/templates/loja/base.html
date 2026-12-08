@@ -1,23 +1,24 @@
-<!-- metodologia nova para que todas as páginas tenham as mesmas características. Aprendendo a usar templates herdados do Django! -->
-<!-- Oi, Sioniseeee 🐱 -->
-
 
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}Manas Maker{% endblock %}</title>
+
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'loja/css/style.css' %}?=3">
+
+    <link rel="stylesheet" href="{% static 'loja/css/style.css' %}?v=4">
 </head>
 
 <body>
 
     <header class="site-header">
         <div class="header-container">
+
             <a href="{% url 'loja:inicio' %}" class="logo" style="text-decoration: none; color: #3B2A45;">
                 <h1>MANAS MAKER</h1>
             </a>
@@ -27,12 +28,32 @@
             </p>
 
             <nav class="menu-principal">
-    <a href="{% url 'loja:inicio' %}">Início</a>
-    <a href="{% url 'loja:sobre' %}">Sobre</a>
-    <a href="{% url 'loja:produtos' %}">Produtos</a>
-    <a href="{% url 'loja:login' %}">Login</a>
-    <a href="{% url 'loja:carrinho' %}">Carrinho</a>
+
+                <a href="{% url 'loja:inicio' %}">Início</a>
+
+                <a href="{% url 'loja:sobre' %}">Sobre</a>
+
+                <a href="{% url 'loja:produtos' %}">Produtos</a>
+
+                {% if user.is_authenticated %}
+
+                    <form action="{% url 'loja:logout' %}" method="POST" class="form-logout">
+                        {% csrf_token %}
+                        <button type="submit" class="botao-sair">
+                            Sair
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'loja:login' %}">Login</a>
+
+                {% endif %}
+
+                <a href="{% url 'loja:carrinho' %}">Carrinho</a>
+
             </nav>
+
         </div>
     </header>
 
@@ -43,52 +64,53 @@
 
     <footer class="site-footer">
 
-    <div class="footer-container">
+        <div class="footer-container">
 
-        <div class="footer-marca">
-            <h2>Manas Maker</h2>
-            <p>Criatividade, inovação e sustentabilidade.</p>
+            <div class="footer-marca">
+                <h2>Manas Maker</h2>
+                <p>Criatividade, inovação e sustentabilidade.</p>
+            </div>
+
+            <div class="footer-contato">
+                <h3>Contato</h3>
+
+                <p>WhatsApp: (81) 99727-5258</p>
+
+                <p>
+                    Instagram:
+                    <a href="https://www.instagram.com/manas_makers/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        @manas_makers
+                    </a>
+                </p>
+            </div>
+
         </div>
 
-        <div class="footer-contato">
-            <h3>Contato</h3>
-
-            <p>WhatsApp: (81) 99727-5258</p>
-
-            <p>
-                Instagram:
-                <a href="https://www.instagram.com/manas_makers/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    @manas_makers
-                </a>
-            </p>
+        <div class="footer-direitos">
+            <p>© 2026 Manas Maker. Todos os direitos reservados.</p>
         </div>
 
-    </div>
+    </footer>
 
-    <div class="footer-direitos">
-        <p>© 2026 Manas Maker. Todos os direitos reservados.</p>
-    </div>
-
-</footer>
     <script>
-document.querySelectorAll('.galeria-produto').forEach(galeria => {
-    const imagem = galeria.querySelector('.imagem-galeria');
-    const anterior = galeria.querySelector('.anterior');
-    const proxima = galeria.querySelector('.proxima');
+        document.querySelectorAll('.galeria-produto').forEach(galeria => {
+            const imagem = galeria.querySelector('.imagem-galeria');
+            const anterior = galeria.querySelector('.anterior');
+            const proxima = galeria.querySelector('.proxima');
 
-    if (!imagem || !anterior || !proxima) return;
+            if (!imagem || !anterior || !proxima) return;
 
-    anterior.addEventListener('click', () => {
-        imagem.src = imagem.dataset.principal;
-    });
+            anterior.addEventListener('click', () => {
+                imagem.src = imagem.dataset.principal;
+            });
 
-    proxima.addEventListener('click', () => {
-        imagem.src = imagem.dataset.opcoes;
-    });
-});
-</script>
+            proxima.addEventListener('click', () => {
+                imagem.src = imagem.dataset.opcoes;
+            });
+        });
+    </script>
 
 </body>
 </html>
