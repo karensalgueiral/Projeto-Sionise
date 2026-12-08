@@ -1409,6 +1409,19 @@ section.hero {
     margin: 0;
     padding: 0;
 }
-
+.login form button.btn-sair-conta {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: 700 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
 
 /* FIM DO CSS - MANAS MAKER */
