@@ -15,4 +15,5 @@ urlpatterns = [
     path('finalizar/', views.finalizar, name='finalizar'),
     path('atualizar-quantidade/<int:produto_id>/', views.atualizar_quantidade, name='atualizar_quantidade'),
     path('cadastro/', views.cadastro, name = 'cadastro'),
+    path('logout/', views.logout_view, name='logout'),
 ]

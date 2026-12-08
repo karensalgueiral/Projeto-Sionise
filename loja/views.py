@@ -3,6 +3,10 @@ from django.contrib.auth import authenticate, login as auth_login
 from .models import Produto
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import logout as auth_logout
+from django import forms
+from django.contrib.auth.models import User
+
 
 def inicio(request):
     produtos = Produto.objects.all()
@@ -12,9 +16,11 @@ def sobre(request):
     return render(request, 'loja/sobre.html')
 
 def login_view(request):
-    if request.method == 'POST':
-        username = request.POST.get('username')
-        password = request.POST.get('password')
+    erro = None
+
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
 
         usuario = authenticate(
             request,
@@ -24,26 +30,59 @@ def login_view(request):
 
         if usuario is not None:
             auth_login(request, usuario)
-            return redirect('/')
 
-    return render(request, 'loja/login.html')
+            if request.session.pop("compra_pendente", False):
+                return redirect("loja:carrinho")
+
+            return redirect("loja:inicio")
+
+        else:
+            erro = "Usuário ou senha incorretos."
+
+    return render(request, "loja/login.html", {
+        "erro": erro
+    })
 
 
+class CadastroForm(UserCreationForm):
+    email = forms.EmailField(required=True)
 
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ("username", "email", "password1", "password2")
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError(
+                "Este e-mail já está cadastrado."
+            )
+
+        return email
 
 def cadastro(request):
-    if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+    if request.method == "POST":
+        form = CadastroForm(request.POST)
 
         if form.is_valid():
             usuario = form.save()
             auth_login(request, usuario)
-            return redirect('loja:inicio')
+
+            if request.session.pop("compra_pendente", False):
+                return redirect("loja:carrinho")
+
+            if request.session.get("carrinho"):
+                return redirect("loja:carrinho")
+
+            return redirect("loja:inicio")
+
     else:
-        form = UserCreationForm()
+        form = CadastroForm()
 
-    return render(request, 'loja/cadastro.html', {'form': form})
-
+    return render(request, "loja/cadastro.html", {
+        "form": form
+    })
 
 def listar_produtos(request):
     produtos = Produto.objects.all()
@@ -113,6 +152,11 @@ def carrinho(request):
 
 def finalizar(request):
     if request.method == "POST":
+
+        if not request.user.is_authenticated:
+            request.session["compra_pendente"] = True
+            return redirect("loja:login")
+
         nome = request.POST.get("nome", "").strip()
         whatsapp = request.POST.get("whatsapp", "").strip()
 
@@ -132,3 +176,13 @@ def finalizar(request):
         })
 
     return redirect("loja:carrinho")
+    
+def logout_view(request):
+    if request.method == "POST":
+        carrinho = request.session.get("carrinho", {})
+
+        auth_logout(request)
+
+        request.session["carrinho"] = carrinho
+
+    return redirect("loja:inicio")
