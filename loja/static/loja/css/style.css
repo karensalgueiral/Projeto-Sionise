@@ -1358,4 +1358,26 @@ section.hero {
     box-sizing: border-box;
     float: none;
 }
+/* Botão de sair da conta */
+
+.login form button.btn-sair-conta {
+    display: block;
+    background-color: #593878;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 25px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    margin: 20px auto;
+    box-sizing: border-box;
+    transition: background-color 0.3s;
+}
+
+.login form button.btn-sair-conta:hover {
+    background-color: #452961;
+}
 /* FIM DO CSS - MANAS MAKER */
