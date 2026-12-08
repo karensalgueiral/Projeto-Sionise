@@ -45,18 +45,42 @@ def login_view(request):
 
 
 class CadastroForm(UserCreationForm):
-    email = forms.EmailField(required=True)
+    email = forms.EmailField(
+        required=True,
+        label="E-mail",
+        error_messages={
+            "required": "Informe seu e-mail.",
+            "invalid": "Digite um e-mail válido."
+        }
+    )
 
     class Meta(UserCreationForm.Meta):
         model = User
         fields = ("username", "email", "password1", "password2")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["username"].label = "Nome de usuário"
+        self.fields["username"].help_text = ""
+        self.fields["username"].error_messages["unique"] = (
+            "Esse nome de usuário já está em uso. Escolha outro."
+        )
+
+        self.fields["password1"].label = "Senha"
+        self.fields["password1"].help_text = (
+            "Escolha uma senha segura com pelo menos 8 caracteres."
+        )
+
+        self.fields["password2"].label = "Confirme sua senha"
+        self.fields["password2"].help_text = ""
 
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
 
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError(
-                "Este e-mail já está cadastrado."
+                "Este e-mail já está cadastrado. Tente fazer login."
             )
 
         return email
