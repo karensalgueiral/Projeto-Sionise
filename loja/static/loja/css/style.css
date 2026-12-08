@@ -1236,4 +1236,123 @@ section.hero {
     color: var(--texto);
 }
 
+/* Adaptação para celulares */
+
+* {
+    box-sizing: border-box;
+}
+
+@media screen and (max-width: 768px) {
+
+    body {
+        margin: 0;
+        width: 100%;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    main {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .tabela-carrinho {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        font-size: 12px;
+    }
+
+    .tabela-carrinho th,
+    .tabela-carrinho td {
+        padding: 8px;
+    }
+
+    .tabela-carrinho form {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .total-carrinho {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .total-carrinho input {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .btn-finalizar {
+        width: 100%;
+        padding: 14px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* Botão de voltar ao início */
+
+.btn-voltar {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 12px 24px;
+    background-color: #593878;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    text-align: center;
+}
+.titulo-carrinho {
+    text-align: center;
+    font-size: 28px;
+    color: #593878;
+    margin: 25px 0;
+    padding: 0 15px;
+}
+
+@media (max-width: 768px) {
+    .titulo-carridinho {
+        font-size: 24px;
+        margin: 20px 0;
+    }
+}
+.btn-continuar {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background-color: #E5D5F3;
+    color: #593878;
+    border: 1px solid #593878;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-continuar:hover {
+    background-color: #593878;
+    color: white;
+}
 /* FIM DO CSS - MANAS MAKER */
