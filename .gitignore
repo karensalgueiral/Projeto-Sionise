@@ -1,2 +1,8 @@
 __pycache__/
 *.py[cod]
+
+/staticfiles/
+.venv/
+__pycache__/
+*.pyc
+.env
