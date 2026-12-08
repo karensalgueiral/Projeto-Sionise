@@ -1334,25 +1334,28 @@ section.hero {
         margin: 20px 0;
     }
 }
-.btn-continuar {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    margin: 20px auto;
-    padding: 12px 25px;
-    background-color: #E5D5F3;
-    color: #593878;
-    border: 1px solid #593878;
-    border-radius: 8px;
-    text-align: center;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
-    transition: 0.3s;
+.botoes-carrinho {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px 15px;
+    gap: 12px;
+    box-sizing: border-box;
 }
 
-.btn-continuar:hover {
-    background-color: #593878;
-    color: white;
+.botoes-carrinho a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+    max-width: 100%;
+    height: 48px;
+    margin: 0;
+    padding: 0 10px;
+    text-align: center;
+    box-sizing: border-box;
+    float: none;
 }
 /* FIM DO CSS - MANAS MAKER */

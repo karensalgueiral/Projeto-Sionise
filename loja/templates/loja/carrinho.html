@@ -99,15 +99,21 @@
 
     </form>
 
-    <a href="{% url 'loja:produtos' %}" class="bnt-continuar">
-        Continuar comprando
-    </a>
 
 </div>
 
 {% endif %}
-<a href="{% url 'loja:inicio' %}" class="btn-voltar">
-    Voltar para o início
-</a>
+<div class="botoes-carrinho">
+
+    <a href="{% url 'loja:produtos' %}" class="btn-continuar">
+        Continuar comprando
+    </a>
+
+    <a href="{% url 'loja:inicio' %}" class="btn-voltar">
+        Voltar para o início
+    </a>
+
+</div>
+
 
 {% endblock %}
