@@ -11,6 +11,7 @@
 {% if itens %}
 
 <table class="tabela-carrinho">
+
     <thead>
         <tr>
             <th>Produto</th>
@@ -22,8 +23,11 @@
     </thead>
 
     <tbody>
+
         {% for item in itens %}
+
         <tr>
+
             <td>{{ item.produto.nome }}</td>
 
             <td>
@@ -31,6 +35,7 @@
             </td>
 
             <td>
+
                 <form method="post"
                       action="{% url 'loja:atualizar_quantidade' item.produto.id %}">
 
@@ -40,13 +45,14 @@
                             name="acao"
                             value="diminuir">−</button>
 
-                    <span>{{ item.quantidade }}</span>
+                    {{ item.quantidade }}
 
                     <button type="submit"
                             name="acao"
                             value="aumentar">+</button>
 
                 </form>
+
             </td>
 
             <td>
@@ -54,6 +60,7 @@
             </td>
 
             <td>
+
                 <form method="post"
                       action="{% url 'loja:remover' item.produto.id %}">
 
@@ -62,39 +69,41 @@
                     <button type="submit">Remover</button>
 
                 </form>
+
             </td>
+
         </tr>
+
         {% endfor %}
+
     </tbody>
+
 </table>
 
 <div class="total-carrinho">
 
-    <p>
-        <strong>Total: R$ {{ total|floatformat:2 }}</strong>
-    </p>
-
-    <h3>Dados do cliente</h3>
+    <h3>Total: R$ {{ total|floatformat:2 }}</h3>
 
     {% if erro %}
-        <p class="erro-pedido" role="alert">
-            {{ erro }}
-        </p>
+        <p class="erro-pedido">{{ erro }}</p>
     {% endif %}
 
     <form method="post"
           action="{% url 'loja:finalizar' %}"
-          class="form-finalizar">
+          class="form-finalizar"
+          id="form-pedido">
 
         {% csrf_token %}
+
+        <h3>Dados do cliente</h3>
 
         <label for="nome">Nome completo</label>
 
         <input type="text"
                id="nome"
                name="nome"
-               placeholder="Digite seu nome"
                maxlength="150"
+               placeholder="Digite seu nome"
                required>
 
         <label for="whatsapp">WhatsApp</label>
@@ -102,16 +111,20 @@
         <input type="tel"
                id="whatsapp"
                name="whatsapp"
-               placeholder="(00) 00000-0000"
                maxlength="20"
+               placeholder="(00) 00000-0000"
                required>
 
-        <label for="forma_pagamento">
-            Forma de pagamento
-        </label>
+        <h3>Forma de pagamento</h3>
 
-        <select id="forma_pagamento"
-                name="forma_pagamento"
+        <p class="aviso-demonstracao">
+            Pagamento demonstrativo.
+            Utilize apenas dados fictícios.
+            Nenhuma cobrança será realizada.
+        </p>
+
+        <select name="forma_pagamento"
+                id="forma_pagamento"
                 class="select-pagamento"
                 required>
 
@@ -119,22 +132,156 @@
                 Selecione a forma de pagamento
             </option>
 
-            {% for valor, descricao in formas_pagamento %}
+            <option value="pix">Pix</option>
 
-                <option value="{{ valor }}">
-                    {{ descricao }}
-                </option>
+            <option value="credito">
+                Cartão de crédito
+            </option>
 
-            {% endfor %}
+            <option value="debito">
+                Cartão de débito
+            </option>
+
+            <option value="dinheiro">
+                Dinheiro
+            </option>
 
         </select>
 
-        <p class="aviso-pagamento">
-            Nenhum valor será cobrado neste momento.
-        </p>
+        <!-- PAGAMENTO COM CARTAO -->
 
-        <button type="submit" class="btn-finalizar">
+        <div id="dados-cartao"
+             class="painel-pagamento"
+             hidden>
+
+            <h3>Dados do cartão</h3>
+
+            <p class="aviso-pagamento">
+                Cartão fictício para teste:
+                4242 4242 4242 4242.
+                Titular: CLIENTE TESTE.
+                Validade: 12/30.
+                CVV: 123.
+            </p>
+
+            <label for="titular">
+                Nome do titular
+            </label>
+
+            <input type="text"
+                   id="titular"
+                   placeholder="CLIENTE TESTE"
+                   maxlength="50"
+                   autocomplete="off">
+
+            <label for="numero-cartao">
+                Número do cartão
+            </label>
+
+            <input type="text"
+                   id="numero-cartao"
+                   placeholder="0000 0000 0000 0000"
+                   maxlength="19"
+                   inputmode="numeric"
+                   autocomplete="off">
+
+            <div class="campos-cartao">
+
+                <div>
+
+                    <label for="validade">
+                        Validade
+                    </label>
+
+                    <input type="text"
+                           id="validade"
+                           placeholder="MM/AA"
+                           maxlength="5"
+                           inputmode="numeric"
+                           autocomplete="off">
+
+                </div>
+
+                <div>
+
+                    <label for="cvv">CVV</label>
+
+                    <input type="text"
+                           id="cvv"
+                           placeholder="000"
+                           maxlength="3"
+                           inputmode="numeric"
+                           autocomplete="off">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PAGAMENTO VIA PIX -->
+
+        <div id="dados-pix"
+             class="painel-pagamento"
+             hidden>
+
+            <h3>Pagamento via Pix</h3>
+
+            <p>
+                Valor: R$ {{ total|floatformat:2 }}
+            </p>
+
+            <div id="qrcode" class="qr-pix"></div>
+
+            <p class="aviso-pagamento">
+                QR Code demonstrativo.
+                Não permite transferências reais.
+            </p>
+
+            <label for="codigo-pix">
+                Pix Copia e Cola
+            </label>
+
+            <input type="text"
+                   id="codigo-pix"
+                   readonly>
+
+            <button type="button"
+                    id="copiar-pix"
+                    class="btn-secundario-pagamento">
+
+                Copiar código Pix
+
+            </button>
+
+            <p id="mensagem-pix"
+               role="status"></p>
+
+        </div>
+
+        <!-- PAGAMENTO EM DINHEIRO -->
+
+        <div id="dados-dinheiro"
+             class="painel-pagamento"
+             hidden>
+
+            <p>
+                Pagamento em dinheiro na entrega.
+                Modalidade demonstrativa.
+            </p>
+
+        </div>
+
+        <p id="erro-pagamento"
+           class="erro-pedido"
+           role="alert"
+           hidden></p>
+
+        <button type="submit"
+                class="btn-finalizar">
+
             Confirmar pedido
+
         </button>
 
     </form>
@@ -143,22 +290,305 @@
 
 {% else %}
 
-    <p class="carrinho-vazio">
-        Seu carrinho está vazio.
-    </p>
+<p class="carrinho-vazio">
+    Seu carrinho está vazio.
+</p>
 
 {% endif %}
 
 <div class="botoes-carrinho">
 
-    <a href="{% url 'loja:produtos' %}" class="btn-continuar">
+    <a href="{% url 'loja:produtos' %}"
+       class="btn-continuar">
+
         Continuar comprando
+
     </a>
 
-    <a href="{% url 'loja:inicio' %}" class="btn-voltar">
+    <a href="{% url 'loja:inicio' %}"
+       class="btn-voltar">
+
         Voltar para o início
+
     </a>
 
 </div>
+
+{% if itens %}
+
+<!-- BIBLIOTECA PARA GERAR QR CODE -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+
+const formaPagamento =
+    document.getElementById("forma_pagamento");
+
+const dadosCartao =
+    document.getElementById("dados-cartao");
+
+const dadosPix =
+    document.getElementById("dados-pix");
+
+const dadosDinheiro =
+    document.getElementById("dados-dinheiro");
+
+const titular =
+    document.getElementById("titular");
+
+const numeroCartao =
+    document.getElementById("numero-cartao");
+
+const validade =
+    document.getElementById("validade");
+
+const cvv =
+    document.getElementById("cvv");
+
+const erroPagamento =
+    document.getElementById("erro-pagamento");
+
+let codigoPix = "";
+
+let qrGerado = false;
+
+
+// ALTERAR FORMA DE PAGAMENTO
+
+function atualizarPagamento() {
+
+    dadosCartao.hidden = true;
+    dadosPix.hidden = true;
+    dadosDinheiro.hidden = true;
+
+    erroPagamento.hidden = true;
+
+    const cartaoSelecionado =
+        formaPagamento.value === "credito" ||
+        formaPagamento.value === "debito";
+
+    titular.required = cartaoSelecionado;
+    numeroCartao.required = cartaoSelecionado;
+    validade.required = cartaoSelecionado;
+    cvv.required = cartaoSelecionado;
+
+    if (cartaoSelecionado) {
+
+        dadosCartao.hidden = false;
+
+    }
+
+    else if (formaPagamento.value === "pix") {
+
+        dadosPix.hidden = false;
+
+        gerarPix();
+
+    }
+
+    else if (formaPagamento.value === "dinheiro") {
+
+        dadosDinheiro.hidden = false;
+
+    }
+
+}
+
+formaPagamento.addEventListener(
+    "change",
+    atualizarPagamento
+);
+
+
+// MASCARA DO NUMERO DO CARTAO
+
+numeroCartao.addEventListener("input", function () {
+
+    let numero = this.value
+        .replace(/\D/g, "")
+        .slice(0, 16);
+
+    this.value = numero
+        .replace(/(\d{4})(?=\d)/g, "$1 ");
+
+});
+
+
+// MASCARA DA VALIDADE
+
+validade.addEventListener("input", function () {
+
+    let valor = this.value
+        .replace(/\D/g, "")
+        .slice(0, 4);
+
+    if (valor.length > 2) {
+
+        valor =
+            valor.slice(0, 2) +
+            "/" +
+            valor.slice(2);
+
+    }
+
+    this.value = valor;
+
+});
+
+
+// MASCARA DO CVV
+
+cvv.addEventListener("input", function () {
+
+    this.value = this.value
+        .replace(/\D/g, "")
+        .slice(0, 3);
+
+});
+
+
+// GERAR QR CODE PIX DEMONSTRATIVO
+
+function gerarPix() {
+
+    if (qrGerado) {
+        return;
+    }
+
+    const total = "{{ total|floatformat:'2u' }}";
+
+    codigoPix =
+        "MANAS-MAKER-DEMO-" +
+        Date.now() +
+        "-VALOR-" +
+        total +
+        "-SEM-VALOR-REAL";
+
+    document.getElementById("codigo-pix").value =
+        codigoPix;
+
+    const areaQr =
+        document.getElementById("qrcode");
+
+    areaQr.innerHTML = "";
+
+    if (typeof QRCode === "undefined") {
+
+        areaQr.textContent =
+            "Não foi possível carregar o QR Code. Recarregue a página.";
+
+        return;
+
+    }
+
+    new QRCode(areaQr, {
+
+        text: codigoPix,
+        width: 180,
+        height: 180,
+        colorDark: "#3B2A45",
+        colorLight: "#FFFFFF",
+        correctLevel: QRCode.CorrectLevel.M
+
+    });
+
+    qrGerado = true;
+
+}
+
+
+// COPIAR CODIGO PIX
+
+document.getElementById("copiar-pix")
+    .addEventListener("click", async function () {
+
+        const mensagem =
+            document.getElementById("mensagem-pix");
+
+        try {
+
+            await navigator.clipboard.writeText(codigoPix);
+
+            mensagem.textContent =
+                "Código demonstrativo copiado!";
+
+        } catch {
+
+            document.getElementById("codigo-pix").select();
+
+            mensagem.textContent =
+                "Copie o código selecionado manualmente.";
+
+        }
+
+    });
+
+
+// VALIDAR PAGAMENTO
+
+document.getElementById("form-pedido")
+    .addEventListener("submit", function (evento) {
+
+        erroPagamento.hidden = true;
+
+        let mensagem = "";
+
+        if (
+            formaPagamento.value === "credito" ||
+            formaPagamento.value === "debito"
+        ) {
+
+            const numero =
+                numeroCartao.value.replace(/\D/g, "");
+
+            if (
+                titular.value.trim().toUpperCase() !== "CLIENTE TESTE" ||
+                numero !== "4242424242424242" ||
+                validade.value !== "12/30" ||
+                cvv.value !== "123"
+            ) {
+
+                mensagem =
+                    "Utilize somente os dados do cartão fictício informado.";
+
+            }
+
+        }
+
+        if (
+            formaPagamento.value === "pix" &&
+            !qrGerado
+        ) {
+
+            mensagem =
+                "Aguarde a geração do QR Code.";
+
+        }
+
+        if (mensagem) {
+
+            evento.preventDefault();
+
+            erroPagamento.textContent = mensagem;
+
+            erroPagamento.hidden = false;
+
+        } else {
+
+            titular.value = "";
+            numeroCartao.value = "";
+            validade.value = "";
+            cvv.value = "";
+
+        }
+
+    });
+
+atualizarPagamento();
+
+</script>
+
+{% endif %}
 
 {% endblock %}

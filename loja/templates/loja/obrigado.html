@@ -1,23 +1,28 @@
 
 {% extends 'loja/base.html' %}
+{% load static %}
 
-{% block title %}Obrigada | Manas Maker{% endblock %}
+{% block title %}Pedido confirmado | Manas Maker{% endblock %}
 
 {% block content %}
 
 <div class="pedido-confirmado">
 
-    <h2>Obrigada pela sua compra! 💜</h2>
+    <div class="icone-confirmacao">
+        ✓
+    </div>
 
-    <p>Olá, {{ nome }}!</p>
+    <h2>Pedido confirmado!</h2>
 
-    <p>Seu pedido foi recebido com sucesso.</p>
+    <p>
+        Obrigada pela sua compra, {{ nome }}!
+    </p>
 
     <div class="resumo-pedido">
 
         <h3>Resumo do pedido</h3>
 
-        <p class="numero-pedido">
+        <p>
             <strong>Número do pedido:</strong>
             #{{ numero_pedido }}
         </p>
@@ -37,24 +42,44 @@
             {{ forma_pagamento }}
         </p>
 
-        <p class="valor-pedido">
-            <strong>Total:</strong>
+        <p>
+            <strong>Valor total:</strong>
             R$ {{ total|floatformat:2 }}
         </p>
 
+        <div class="status-pagamento">
+
+            {% if pedido.forma_pagamento == 'dinheiro' %}
+
+                Pagamento na entrega — simulação
+
+            {% else %}
+
+                Pagamento feito com sucesso!
+
+            {% endif %}
+
+        </div>
+
     </div>
 
-    <p class="status-pagamento">
-        Aguardando pagamento
+    <p class="aviso-demonstracao">
+
+        Este pedido faz parte de um projeto
+        escolar demonstrativo.
+        Nenhuma cobrança real foi realizada.
+
     </p>
 
     <p>
-        Entraremos em contato pelo WhatsApp
-        para combinar o pagamento.
+        A Manas Maker agradece a sua preferência!
     </p>
 
-    <a href="{% url 'loja:produtos' %}">
+    <a href="{% url 'loja:produtos' %}"
+       class="btn-continuar">
+
         Continuar comprando
+
     </a>
 
 </div>
