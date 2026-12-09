@@ -1,3 +1,4 @@
+
 {% extends 'loja/base.html' %}
 
 {% block title %}Obrigada | Manas Maker{% endblock %}
@@ -10,9 +11,47 @@
 
     <p>Olá, {{ nome }}!</p>
 
-    <p>Seu pedido foi recebido.</p>
+    <p>Seu pedido foi recebido com sucesso.</p>
 
-    <p>WhatsApp informado: {{ whatsapp }}</p>
+    <div class="resumo-pedido">
+
+        <h3>Resumo do pedido</h3>
+
+        <p class="numero-pedido">
+            <strong>Número do pedido:</strong>
+            #{{ numero_pedido }}
+        </p>
+
+        <p>
+            <strong>Cliente:</strong>
+            {{ nome }}
+        </p>
+
+        <p>
+            <strong>WhatsApp:</strong>
+            {{ whatsapp }}
+        </p>
+
+        <p>
+            <strong>Forma de pagamento:</strong>
+            {{ forma_pagamento }}
+        </p>
+
+        <p class="valor-pedido">
+            <strong>Total:</strong>
+            R$ {{ total|floatformat:2 }}
+        </p>
+
+    </div>
+
+    <p class="status-pagamento">
+        Aguardando pagamento
+    </p>
+
+    <p>
+        Entraremos em contato pelo WhatsApp
+        para combinar o pagamento.
+    </p>
 
     <a href="{% url 'loja:produtos' %}">
         Continuar comprando

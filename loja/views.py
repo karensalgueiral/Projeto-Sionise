@@ -1,19 +1,24 @@
-from django.shortcuts import render, redirect
+
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login as auth_login
-from .models import Produto
-from django.shortcuts import get_object_or_404
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import logout as auth_logout
-from django import forms
+from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from django import forms
+from decimal import Decimal
+from .models import Produto, Pedido
 
 
 def inicio(request):
     produtos = Produto.objects.all()
-    return render(request, 'loja/index.html', {'produtos': produtos})
+    return render(request, "loja/index.html", {
+        "produtos": produtos
+    })
+
 
 def sobre(request):
-    return render(request, 'loja/sobre.html')
+    return render(request, "loja/sobre.html")
+
 
 def login_view(request):
     erro = None
@@ -45,6 +50,7 @@ def login_view(request):
 
 
 class CadastroForm(UserCreationForm):
+
     email = forms.EmailField(
         required=True,
         label="E-mail",
@@ -56,7 +62,12 @@ class CadastroForm(UserCreationForm):
 
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = ("username", "email", "password1", "password2")
+        fields = (
+            "username",
+            "email",
+            "password1",
+            "password2"
+        )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -85,6 +96,7 @@ class CadastroForm(UserCreationForm):
 
         return email
 
+
 def cadastro(request):
     if request.method == "POST":
         form = CadastroForm(request.POST)
@@ -108,29 +120,49 @@ def cadastro(request):
         "form": form
     })
 
+
 def listar_produtos(request):
     produtos = Produto.objects.all()
-    return render(request, 'loja/produtos.html', {'produtos': produtos})
+
+    return render(request, "loja/produtos.html", {
+        "produtos": produtos
+    })
+
 
 def produto(request, produto_id):
-    produto = get_object_or_404(Produto, id= produto_id)
-    return render(request, 'loja/produto.html', {'produto': produto})
+    produto = get_object_or_404(
+        Produto,
+        id=produto_id
+    )
+
+    return render(request, "loja/produto.html", {
+        "produto": produto
+    })
+
 
 def adicionar(request, produto_id):
+    get_object_or_404(Produto, id=produto_id)
+
     carrinho = request.session.get("carrinho", {})
     chave = str(produto_id)
+
     carrinho[chave] = carrinho.get(chave, 0) + 1
+
     request.session["carrinho"] = carrinho
 
-    return redirect("loja:carrinho")  
+    return redirect("loja:carrinho")
+
 
 def remover(request, produto_id):
     if request.method == "POST":
         carrinho = request.session.get("carrinho", {})
+
         carrinho.pop(str(produto_id), None)
+
         request.session["carrinho"] = carrinho
 
     return redirect("loja:carrinho")
+
 
 def atualizar_quantidade(request, produto_id):
     if request.method == "POST":
@@ -153,13 +185,18 @@ def atualizar_quantidade(request, produto_id):
 
     return redirect("loja:carrinho")
 
+
 def carrinho(request):
     dados = request.session.get("carrinho", {})
     itens = []
-    total = 0
+    total = Decimal("0.00")
 
     for produto_id, quantidade in dados.items():
-        produto = get_object_or_404(Produto, id=produto_id)
+        produto = get_object_or_404(
+            Produto,
+            id=produto_id
+        )
+
         subtotal = produto.preco_venda * quantidade
         total += subtotal
 
@@ -169,38 +206,85 @@ def carrinho(request):
             "subtotal": subtotal
         })
 
+    erro = request.session.pop("erro_pedido", None)
+
     return render(request, "loja/carrinho.html", {
         "itens": itens,
+        "total": total,
+        "formas_pagamento": Pedido.FORMAS_PAGAMENTO,
+        "erro": erro
+    })
+
+
+def finalizar(request):
+    if request.method != "POST":
+        return redirect("loja:carrinho")
+
+    if not request.user.is_authenticated:
+        request.session["compra_pendente"] = True
+        return redirect("loja:login")
+
+    nome = request.POST.get("nome", "").strip()
+    whatsapp = request.POST.get("whatsapp", "").strip()
+
+    forma_pagamento = request.POST.get(
+        "forma_pagamento", ""
+    ).strip()
+
+    if not nome or not whatsapp:
+        request.session["erro_pedido"] = (
+            "Preencha todos os dados obrigatórios."
+        )
+        return redirect("loja:carrinho")
+
+    if len(nome) > 150 or len(whatsapp) > 20:
+        request.session["erro_pedido"] = (
+            "Confira o tamanho dos dados informados."
+        )
+        return redirect("loja:carrinho")
+
+    formas_validas = dict(Pedido.FORMAS_PAGAMENTO)
+
+    if forma_pagamento not in formas_validas:
+        request.session["erro_pedido"] = (
+            "Selecione uma forma de pagamento válida."
+        )
+        return redirect("loja:carrinho")
+
+    carrinho = request.session.get("carrinho", {})
+
+    if not carrinho:
+        return redirect("loja:carrinho")
+
+    total = Decimal("0.00")
+
+    for produto_id, quantidade in carrinho.items():
+        produto = get_object_or_404(
+            Produto,
+            id=produto_id
+        )
+
+        total += produto.preco_venda * quantidade
+
+    pedido = Pedido.objects.create(
+        nome=nome,
+        whatsapp=whatsapp,
+        forma_pagamento=forma_pagamento,
+        total=total
+    )
+
+    request.session["carrinho"] = {}
+
+    return render(request, "loja/obrigado.html", {
+        "nome": nome,
+        "whatsapp": whatsapp,
+        "pedido": pedido,
+        "numero_pedido": pedido.id,
+        "forma_pagamento": pedido.get_forma_pagamento_display(),
         "total": total
     })
 
-def finalizar(request):
-    if request.method == "POST":
 
-        if not request.user.is_authenticated:
-            request.session["compra_pendente"] = True
-            return redirect("loja:login")
-
-        nome = request.POST.get("nome", "").strip()
-        whatsapp = request.POST.get("whatsapp", "").strip()
-
-        if not nome or not whatsapp:
-            return redirect("loja:carrinho")
-
-        carrinho = request.session.get("carrinho", {})
-
-        if not carrinho:
-            return redirect("loja:carrinho")
-
-        request.session["carrinho"] = {}
-
-        return render(request, "loja/obrigado.html", {
-            "nome": nome,
-            "whatsapp": whatsapp
-        })
-
-    return redirect("loja:carrinho")
-    
 def logout_view(request):
     if request.method == "POST":
         carrinho = request.session.get("carrinho", {})

@@ -1397,5 +1397,272 @@ section.hero {
 }
 
 
+/* ========================================
+   FORMAS DE PAGAMENTO - MANAS MAKER
+======================================== */
+
+.total-carrinho {
+    width: calc(100% - 30px);
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--branco);
+    border: 1px solid var(--lilas-claro);
+    border-radius: 20px;
+    box-shadow: var(--sombra);
+}
+
+.total-carrinho > p:first-child {
+    background: var(--verde-agua);
+    color: var(--sucesso);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.total-carrinho h3 {
+    color: var(--roxo);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-finalizar .select-pagamento {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 15px;
+    border: 1px solid var(--lilas);
+    border-radius: 10px;
+    background: var(--fundo);
+    color: var(--roxo);
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.select-pagamento:focus {
+    border-color: var(--lilas-escuro);
+    outline: 2px solid var(--lilas);
+    outline-offset: 1px;
+}
+
+.select-pagamento:invalid {
+    color: var(--texto-secundario);
+}
+
+.select-pagamento option {
+    background: var(--branco);
+    color: var(--roxo);
+}
+
+.aviso-pagamento {
+    font-size: 13px;
+    color: var(--texto-secundario);
+    line-height: 1.6;
+    margin: 5px 0 10px;
+}
+
+.erro-pedido {
+    background: #FCECEF;
+    color: var(--erro);
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+
+/* ========================================
+   CONFIRMAÇÃO DO PEDIDO
+======================================== */
+
+.pedido-confirmado {
+    width: calc(100% - 30px);
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 40px 30px;
+    background: var(--branco);
+    border: 1px solid var(--lilas-claro);
+    border-radius: 24px;
+    box-shadow: var(--sombra);
+    text-align: center;
+    animation: aparecer 0.4s ease;
+    overflow-wrap: anywhere;
+}
+
+.pedido-confirmado::before {
+    content: "✓";
+    display: grid;
+    place-items: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    background: var(--verde-agua);
+    color: var(--sucesso);
+    border-radius: 50%;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.pedido-confirmado h2 {
+    color: var(--roxo);
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.pedido-confirmado > p {
+    color: var(--texto-secundario);
+    margin-bottom: 12px;
+}
+
+.resumo-pedido {
+    background: var(--lilas-claro);
+    padding: 22px;
+    border-radius: 16px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.resumo-pedido h3 {
+    color: var(--roxo);
+    font-size: 19px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.resumo-pedido p {
+    color: var(--roxo);
+    font-size: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--lilas);
+}
+
+.resumo-pedido .numero-pedido {
+    background: transparent;
+    border-radius: 0;
+    margin: 0;
+}
+
+.resumo-pedido .valor-pedido {
+    font-size: 20px;
+    font-weight: 700;
+    border-bottom: none;
+    padding-top: 15px;
+}
+
+.pedido-confirmado .status-pagamento {
+    display: inline-block;
+    background: var(--lilas-claro);
+    color: var(--roxo);
+    border: 1px solid var(--lilas);
+    border-radius: 20px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.pedido-confirmado > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 25px;
+    margin-top: 20px;
+    background: var(--roxo);
+    color: var(--branco);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.25s;
+}
+
+.pedido-confirmado > a:hover {
+    background: var(--lilas-escuro);
+}
+
+
+/* BOTÕES DO CARRINHO */
+
+.botoes-carrinho .btn-continuar {
+    background: var(--roxo);
+    color: var(--branco);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.botoes-carrinho .btn-voltar {
+    background: var(--lilas-claro);
+    color: var(--roxo);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.botoes-carrinho .btn-continuar:hover {
+    background: var(--lilas-escuro);
+}
+
+.botoes-carrinho .btn-voltar:hover {
+    background: var(--lilas);
+}
+
+.carrinho-vazio {
+    max-width: 600px;
+    margin: 25px auto;
+    color: var(--texto-secundario);
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .titulo-carrinho {
+        font-size: 24px;
+        margin: 20px 0;
+    }
+
+    .total-carrinho {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .total-carrinho > p:first-child {
+        font-size: 19px;
+    }
+
+    .form-finalizar .select-pagamento {
+        font-size: 16px;
+    }
+
+    .pedido-confirmado {
+        padding: 30px 20px;
+        margin: 25px auto;
+    }
+
+    .pedido-confirmado h2 {
+        font-size: 23px;
+    }
+
+    .resumo-pedido {
+        padding: 18px;
+    }
+
+    .resumo-pedido p {
+        font-size: 14px;
+    }
+
+    .resumo-pedido .valor-pedido {
+        font-size: 18px;
+    }
+
+}
+
+/* FIM DA ATUALIZAÇÃO DE PAGAMENTO */
+
 
 /* FIM DO CSS - MANAS MAKER */
