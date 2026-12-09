@@ -1951,6 +1951,14 @@ section.hero {
     }
 
 }
+/* REMOVER CHECK DUPLICADO */
 
+.pedido-confirmado::before,
+.pedido-confirmado h2::before,
+.icone-confirmacao::before,
+.icone-confirmacao::after {
+    content: none !important;
+    display: none !important;
+}
 
 /* FIM DO CSS - MANAS MAKER */
